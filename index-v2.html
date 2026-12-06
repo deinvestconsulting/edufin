@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduFin - Educație financiară</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f7f4;color:#20352a}
+header{background:#145c3b;color:white;padding:22px}
+header h1{margin:0}
+header p{margin:7px 0 0;color:#d9eee1}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:14px;background:white;position:sticky;top:0}
+nav button{border:0;background:#e5f1e9;color:#145c3b;padding:12px 15px;border-radius:9px;cursor:pointer;font-weight:bold}
+nav button:hover{background:#cce6d5}
+main{max-width:1000px;margin:25px auto;padding:0 16px}
+section{display:none;background:white;padding:24px;border-radius:15px;box-shadow:0 3px 14px #0000000c;margin-bottom:20px}
+section.active{display:block}
+h2{color:#145c3b}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}
+.card{background:#edf6ef;padding:18px;border-radius:12px}
+.number{font-size:26px;font-weight:bold;color:#145c3b;margin-top:8px}
+input,select{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #ccd8cf;border-radius:8px}
+.action{background:#176b45;color:white;border:0;padding:12px 18px;border-radius:8px;cursor:pointer}
+.item{padding:12px;border-bottom:1px solid #e5eee7}
+.lesson{background:#edf6ef;padding:15px;margin:12px 0;border-radius:10px}
+footer{text-align:center;color:#718078;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>EduFin</h1>
+<p>Învață să-ți gestionezi banii. Construiește-ți viitorul.</p>
+</header>
+
+<nav>
+<button onclick="showPage('home')">Acasă</button>
+<button onclick="showPage('transactions')">Tranzacții</button>
+<button onclick="showPage('budget')">Buget</button>
+<button onclick="showPage('savings')">Economii</button>
+<button onclick="showPage('lessons')">Lecții</button>
+<button onclick="showPage('quiz')">Teste</button>
+</nav>
+
+<main>
+<section id="home" class="active">
+<h2>Bine ai venit la EduFin!</h2>
+<p>Platforma ta gratuită de educație financiară.</p>
+<div class="cards">
+<div class="card">Venituri totale<div class="number" id="incomeTotal">0 lei</div></div>
+<div class="card">Cheltuieli totale<div class="number" id="expenseTotal">0 lei</div></div>
+<div class="card">Sold disponibil<div class="number" id="balance">0 lei</div></div>
+</div>
+<h3>Primii pași</h3>
+<p>Adaugă veniturile și cheltuielile, stabilește un buget și începe să economisești.</p>
+</section>
+
+<section id="transactions">
+<h2>Venituri și cheltuieli</h2>
+<label>Tip tranzacție</label>
+<select id="type"><option value="income">Venit</option><option value="expense">Cheltuială</option></select>
+<label>Descriere</label>
+<input id="description" placeholder="Ex: Salariu, cumpărături">
+<label>Sumă (lei)</label>
+<input id="amount" type="number" min="0.01" step="0.01" placeholder="Ex: 500">
+<button class="action" onclick="addTransaction()">Adaugă tranzacția</button>
+<h3>Istoric</h3>
+<div id="transactionList"></div>
+</section>
+
+<section id="budget">
+<h2>Buget lunar</h2>
+<p>Stabilește suma maximă pe care vrei să o cheltuiești într-o lună.</p>
+<label>Bugetul tău (lei)</label>
+<input id="budgetAmount" type="number" min="0" placeholder="Ex: 3000">
+<button class="action" onclick="saveBudget()">Salvează bugetul</button>
+<h3 id="budgetInfo">Buget nesetat</h3>
+</section>
+
+<section id="savings">
+<h2>Obiectiv de economisire</h2>
+<label>Pentru ce economisești?</label>
+<input id="goalName" placeholder="Ex: Vacanță, mașină, casă">
+<label>Suma dorită (lei)</label>
+<input id="goalAmount" type="number" min="0" placeholder="Ex: 5000">
+<label>Cât ai economisit deja? (lei)</label>
+<input id="savedAmount" type="number" min="0" placeholder="Ex: 500">
+<button class="action" onclick="saveGoal()">Salvează obiectivul</button>
+<h3 id="goalInfo">Nu ai încă un obiectiv.</h3>
+</section>
+
+<section id="lessons">
+<h2>Lecții de educație financiară</h2>
+<div class="lesson"><h3>1. Ce este bugetul?</h3><p>Bugetul este un plan care te ajută să vezi câți bani încasezi și pe ce îi cheltuiești.</p></div>
+<div class="lesson"><h3>2. De ce este important să economisești?</h3><p>Economisirea te ajută să fii pregătit pentru situații neprevăzute și să îți îndeplinești obiectivele.</p></div>
+<div class="lesson"><h3>3. Fondul de urgență</h3><p>Este o rezervă de bani pentru cheltuieli neprevăzute, precum reparații sau pierderea temporară a veniturilor.</p></div>
+<div class="lesson"><h3>4. Ce este dobânda?</h3><p>Dobânda reprezintă costul unui împrumut sau câștigul primit pentru banii economisiți într-un cont.</p></div>
+<div class="lesson"><h3>5. Ce înseamnă investiția?</h3><p>Investiția presupune folosirea banilor pentru a încerca să obții un câștig în viitor. Există și riscul de pierdere.</p></div>
+</section>
+
+<section id="quiz">
+<h2>Test de educație financiară</h2>
+<p id="question"></p>
+<div id="answers"></div>
+<p id="quizResult"></p>
+<button class="action" id="nextButton" onclick="nextQuestion()">Următoarea întrebare</button>
+</section>
+</main>
+
+<footer>EduFin © 2026 | Învață. Economisește. Evoluează.</footer>
+
+<script>
+let transactions=JSON.parse(localStorage.getItem("edufinTransactions")||"[]");
+let budget=localStorage.getItem("edufinBudget")||"";
+let goal=JSON.parse(localStorage.getItem("edufinGoal")||"null");
+
+function showPage(id){
+document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+}
+
+function addTransaction(){
+let type=document.getElementById("type").value;
+let description=document.getElementById("description").value.trim();
+let amount=parseFloat(document.getElementById("amount").value);
+if(!description||!Number.isFinite(amount)||amount<=0){alert("Completează descrierea și o sumă validă.");return;}
+transactions.push({type,description,amount});
+localStorage.setItem("edufinTransactions",JSON.stringify(transactions));
+document.getElementById("description").value="";
+document.getElementById("amount").value="";
+render();
+}
+
+function render(){
+let income=0,expense=0;
+let list=document.getElementById("transactionList");
+list.innerHTML="";
+transactions.forEach((t,i)=>{
+if(t.type==="income")income+=t.amount;else expense+=t.amount;
+let div=document.createElement("div");
+div.className="item";
+div.textContent=(t.type==="income"?"Venit: ":"Cheltuială: ")+t.description+" — "+t.amount.toFixed(2)+" lei ";
+let del=document.createElement("button");
+del.textContent="Șterge";
+del.className="action";
+del.onclick=()=>{transactions.splice(i,1);localStorage.setItem("edufinTransactions",JSON.stringify(transactions));render();};
+div.appendChild(del);
+list.appendChild(div);
+});
+document.getElementById("incomeTotal").textContent=income.toFixed(2)+" lei";
+document.getElementById("expenseTotal").textContent=expense.toFixed(2)+" lei";
+document.getElementById("balance").textContent=(income-expense).toFixed(2)+" lei";
+if(budget!==""){
+document.getElementById("budgetInfo").textContent="Buget: "+budget+" lei | Cheltuieli înregistrate: "+expense.toFixed(2)+" lei";
+}
+}
+
+function saveBudget(){
+let value=parseFloat(document.getElementById("budgetAmount").value);
+if(!Number.isFinite(value)||value<0){alert("Introdu un buget valid.");return;}
+budget=value;
+localStorage.setItem("edufinBudget",budget);
+render();
+}
+
+function saveGoal(){
+let name=document.getElementById("goalName").value.trim();
+let amount=parseFloat(document.getElementById("goalAmount").value);
+let saved=parseFloat(document.getElementById("savedAmount").value||"0");
+if(!name||!Number.isFinite(amount)||amount<=0||!Number.isFinite(saved)||saved<0){alert("Completează corect toate câmpurile.");return;}
+goal={name,amount,saved};
+localStorage.setItem("edufinGoal",JSON.stringify(goal));
+renderGoal();
+}
+
+function renderGoal(){
+if(goal){
+document.getElementById("goalInfo").textContent=goal.name+": "+goal.saved+" lei din "+goal.amount+" lei ("+Math.min(100,goal.saved/goal.amount*100).toFixed(1)+"%).";
+}
+}
+
+const questions=[
+{q:"Ce este un buget?",a:["Un plan al veniturilor și cheltuielilor","Un tip de card","Un credit"],correct:0},
+{q:"Ce este economisirea?",a:["Cheltuirea tuturor banilor","Păstrarea unei părți din bani pentru viitor","Un impozit"],correct:1},
+{q:"Ce este dobânda?",a:["Un magazin","Un tip de salariu","Costul unui împrumut sau câștigul economiilor"],correct:2},
+{q:"Ce este un fond de urgență?",a:["Bani puși deoparte pentru situații neprevăzute","Bani pentru vacanță obligatoriu","Un card bancar"],correct:0},
+{q:"Investițiile pot avea riscuri?",a:["Nu, niciodată","Da, poți pierde bani","Doar dacă ai un card"],correct:1}
+];
+let questionIndex=0,score=0,answered=false;
+
+function showQuestion(){
+answered=false;
+document.getElementById("quizResult").textContent="";
+document.getElementById("nextButton").textContent=questionIndex===questions.length-1?"Reia testul":"Următoarea întrebare";
+let q=questions[questionIndex];
+document.getElementById("question").textContent=(questionIndex+1)+". "+q.q;
+let answers=document.getElementById("answers");
+answers.innerHTML="";
+q.a.forEach((answer,i)=>{
+let b=document.createElement("button");
+b.className="action";
+b.style.display="block";
+b.style.margin="8px 0";
+b.textContent=answer;
+b.onclick=()=>checkAnswer(i);
+answers.appendChild(b);
+});
+}
+
+function checkAnswer(i){
+if(answered)return;
+answered=true;
+if(i===questions[questionIndex].correct){score++;document.getElementById("quizResult").textContent="Corect! Bravo!";}
+else{document.getElementById("quizResult").textContent="Nu este corect. Mai încearcă la următoarea întrebare!";}
+}
+
+function nextQuestion(){
+if(!answered){alert("Alege mai întâi un răspuns.");return;}
+if(questionIndex===questions.length-1){
+document.getElementById("quizResult").textContent="Ai terminat! Scorul tău: "+score+" din "+questions.length+".";
+questionIndex=0;score=0;
+document.getElementById("nextButton").textContent="Începe din nou";
+document.getElementById("answers").innerHTML="";
+document.getElementById("question").textContent="Testul s-a încheiat.";
+answered=true;
+return;
+}
+questionIndex++;
+showQuestion();
+}
+
+render();
+renderGoal();
+showQuestion();
+</script>
+</body>
+</html>
